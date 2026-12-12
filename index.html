@@ -11,12 +11,12 @@
 
         :root {
             --bg: #0e0e11;
-            --surface: #18181c;
-            --border: #2a2a30;
+            --surface: #16161a;
+            --border: #232328;
             --text: #e8e8ed;
             --muted: #8e8e9a;
             --accent: #a78bfa;
-            --accent-bg: rgba(167, 139, 250, 0.12);
+            --accent-bg: rgba(167, 139, 250, 0.10);
         }
 
         body {
@@ -30,54 +30,54 @@
         a { color: var(--accent); text-decoration: none; }
         a:hover { text-decoration: underline; }
 
-        .container { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 
         /* Hero */
         .hero {
-            padding: 5rem 0 2.5rem;
+            padding: 80px 0 40px;
             text-align: center;
         }
         .hero-tag {
             display: inline-block;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             color: var(--accent);
             background: var(--accent-bg);
             border-radius: 4px;
-            padding: 0.2rem 0.6rem;
-            margin-bottom: 1rem;
+            padding: 4px 10px;
+            margin-bottom: 16px;
         }
         .hero h1 {
             font-size: clamp(2.2rem, 5vw, 3.2rem);
-            font-weight: 800;
-            margin-bottom: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 12px;
             letter-spacing: -0.02em;
         }
         .hero p {
             color: var(--muted);
-            font-size: 1.1rem;
-            max-width: 560px;
+            font-size: 17px;
+            max-width: 540px;
             margin: 0 auto;
-            line-height: 1.65;
+            line-height: 1.6;
         }
 
         /* Video Grid */
-        .section-title {
+        .section-label {
             text-align: center;
-            margin-bottom: 1.5rem;
+            margin-bottom: 24px;
         }
-        .section-title h2 {
-            font-size: 1.3rem;
+        .section-label h2 {
+            font-size: 20px;
             font-weight: 700;
         }
 
         .video-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 3rem;
+            gap: 16px;
+            margin-bottom: 48px;
         }
         @media (max-width: 700px) {
             .video-grid { grid-template-columns: 1fr; }
@@ -85,79 +85,115 @@
 
         .video-card {
             background: var(--surface);
-            border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
-            transition: box-shadow 0.2s, transform 0.2s;
+            transition: box-shadow 0.25s ease;
         }
         .video-card:hover {
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         }
-        .video-card-embed {
+
+        /* Facade: thumbnail + play button */
+        .video-facade {
             position: relative;
             padding-bottom: 56.25%;
             height: 0;
             background: #000;
+            cursor: pointer;
         }
-        .video-card-embed iframe {
+        .video-facade img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+        .video-facade .play-btn {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px; height: 64px;
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, transform 0.2s ease;
+            pointer-events: none;
+        }
+        .video-facade:hover .play-btn {
+            background: rgba(167, 139, 250, 0.85);
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+        .play-btn svg {
+            width: 24px; height: 24px;
+            fill: #fff;
+            margin-left: 3px;
+        }
+        .video-facade iframe {
             position: absolute;
             top: 0; left: 0;
             width: 100%; height: 100%;
             border: 0;
         }
-        .video-card-info { padding: 0.9rem 1.1rem; }
+        .video-facade.playing img,
+        .video-facade.playing .play-btn {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .video-card-info { padding: 12px 16px; }
         .video-card-tag {
             display: inline-block;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            background: var(--accent-bg);
             color: var(--accent);
-            border-radius: 4px;
-            padding: 0.15rem 0.45rem;
-            margin-bottom: 0.25rem;
+            opacity: 0.8;
+            margin-bottom: 2px;
         }
-        .video-card h3 { font-size: 0.95rem; font-weight: 700; margin: 0.2rem 0 0; }
+        .video-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
 
         /* Static Ads Carousel */
         .carousel-header {
             text-align: center;
-            margin-bottom: 1.25rem;
+            margin-bottom: 16px;
         }
         .carousel-header h2 {
-            font-size: 1.1rem;
+            font-size: 17px;
             font-weight: 700;
-            margin-top: 0.5rem;
+            margin-top: 8px;
         }
         .ads-carousel {
             display: flex;
-            gap: 1rem;
+            gap: 16px;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
-            padding-bottom: 1rem;
-            margin-bottom: 3rem;
+            padding-bottom: 8px;
+            margin-bottom: 48px;
             scrollbar-width: thin;
-            scrollbar-color: var(--muted) var(--border);
+            scrollbar-color: var(--border) transparent;
         }
-        .ads-carousel::-webkit-scrollbar { height: 6px; }
-        .ads-carousel::-webkit-scrollbar-track { background: var(--border); border-radius: 3px; }
-        .ads-carousel::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 3px; }
+        .ads-carousel::-webkit-scrollbar { height: 4px; }
+        .ads-carousel::-webkit-scrollbar-track { background: transparent; }
+        .ads-carousel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 
         .static-ad {
-            flex: 0 0 260px;
+            flex: 0 0 240px;
             scroll-snap-align: start;
             border-radius: 10px;
             overflow: hidden;
-            border: 1px solid var(--border);
             background: var(--surface);
-            transition: box-shadow 0.2s, transform 0.2s;
+            transition: box-shadow 0.25s ease;
         }
         .static-ad:hover {
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         }
         .static-ad img {
             width: 100%;
@@ -171,38 +207,38 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 2.5rem;
+            gap: 12px;
+            margin-bottom: 48px;
         }
         .skill {
             background: var(--surface);
-            border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 0.9rem 1.25rem;
+            padding: 16px 20px;
             text-align: center;
             flex: 1 1 180px;
             max-width: 220px;
         }
-        .skill strong { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
-        .skill span { font-size: 0.8rem; color: var(--muted); }
+        .skill strong { display: block; font-size: 14px; margin-bottom: 4px; }
+        .skill span { font-size: 13px; color: var(--muted); }
 
         /* CTA */
         .cta {
             text-align: center;
-            margin-bottom: 4rem;
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
         }
         .cta p {
             color: var(--muted);
-            margin-bottom: 1.25rem;
-            font-size: 0.95rem;
+            margin-bottom: 20px;
+            font-size: 15px;
         }
         .btn {
             display: inline-block;
             background: var(--accent);
             color: #0e0e11;
             font-weight: 700;
-            font-size: 0.95rem;
-            padding: 0.75rem 2rem;
+            font-size: 15px;
+            padding: 12px 32px;
             border-radius: 8px;
             text-decoration: none;
             transition: opacity 0.15s;
@@ -218,7 +254,7 @@
             background: rgba(0, 0, 0, 0.92);
             align-items: center;
             justify-content: center;
-            padding: 1rem;
+            padding: 16px;
         }
         .lightbox.open { display: flex; }
         .lightbox img {
@@ -229,7 +265,7 @@
         }
         .lightbox-close {
             position: absolute;
-            top: 1rem; right: 1.25rem;
+            top: 16px; right: 20px;
             background: none; border: none;
             color: #fff; font-size: 2rem;
             cursor: pointer; opacity: 0.7;
@@ -240,8 +276,8 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
             color: #fff;
             font-size: 1.5rem;
             width: 44px; height: 44px;
@@ -252,26 +288,33 @@
             justify-content: center;
             transition: background 0.15s;
         }
-        .lightbox-nav:hover { background: rgba(255,255,255,0.2); }
-        .lightbox-prev { left: 1rem; }
-        .lightbox-next { right: 1rem; }
+        .lightbox-nav:hover { background: rgba(255,255,255,0.15); }
+        .lightbox-prev { left: 16px; }
+        .lightbox-next { right: 16px; }
         .lightbox-counter {
             position: absolute;
-            bottom: 1.25rem;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
-            color: rgba(255,255,255,0.6);
-            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
             font-weight: 600;
         }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 2rem 0;
+            padding: 32px 0;
             color: var(--muted);
-            font-size: 0.8rem;
-            border-top: 1px solid var(--border);
+            font-size: 13px;
+        }
+        footer a { color: var(--muted); }
+        footer a:hover { color: var(--accent); }
+        .footer-links {
+            margin-bottom: 8px;
+        }
+        .footer-links a {
+            margin: 0 12px;
         }
     </style>
 </head>
@@ -286,8 +329,9 @@
 
         <div class="video-grid">
             <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/H3h9XyhW8pc?rel=0" title="The Pets Table — HelloFresh" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-facade" data-id="H3h9XyhW8pc">
+                    <img src="https://i.ytimg.com/vi/H3h9XyhW8pc/maxresdefault.jpg" alt="The Pets Table — HelloFresh" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
                 </div>
                 <div class="video-card-info">
                     <span class="video-card-tag">Paid Social</span>
@@ -296,8 +340,9 @@
             </div>
 
             <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/YXnCV80mLZ0?rel=0" title="BelGioioso — Do It Different" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-facade" data-id="YXnCV80mLZ0">
+                    <img src="https://i.ytimg.com/vi/YXnCV80mLZ0/maxresdefault.jpg" alt="BelGioioso — Do It Different" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
                 </div>
                 <div class="video-card-info">
                     <span class="video-card-tag">Brand Content</span>
@@ -306,8 +351,9 @@
             </div>
 
             <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/0N4T2mQ1JEw?rel=0" title="Propeller — Brand Launch" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-facade" data-id="0N4T2mQ1JEw">
+                    <img src="https://i.ytimg.com/vi/0N4T2mQ1JEw/maxresdefault.jpg" alt="Propeller — Brand Launch" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
                 </div>
                 <div class="video-card-info">
                     <span class="video-card-tag">Brand</span>
@@ -316,58 +362,9 @@
             </div>
 
             <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/tr2fth2RwZg?rel=0" title="So Yummy — Social Content" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="video-card-info">
-                    <span class="video-card-tag">Social</span>
-                    <h3>So Yummy</h3>
-                </div>
-            </div>
-
-            <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/_QU0gRzgocc?rel=0" title="Protein Resolution" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="video-card-info">
-                    <span class="video-card-tag">Health &amp; Wellness</span>
-                    <h3>Protein Resolution</h3>
-                </div>
-            </div>
-
-            <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/4KOIy5o2XgY?rel=0" title="Organization Series" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="video-card-info">
-                    <span class="video-card-tag">Educational</span>
-                    <h3>Organization Series</h3>
-                </div>
-            </div>
-
-            <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/33Ezv2cF9fk?rel=0" title="Motion Graphics Reel" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="video-card-info">
-                    <span class="video-card-tag">Motion Design</span>
-                    <h3>Motion Graphics Reel</h3>
-                </div>
-            </div>
-
-            <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/o38wRxd8paE?rel=0" title="Caraway Marigold Product Launch Ad" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="video-card-info">
-                    <span class="video-card-tag">Product Launch</span>
-                    <h3>Caraway — Marigold Launch</h3>
-                </div>
-            </div>
-
-            <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/IRK_hOvho6M?rel=0" title="Jawzrsize Instagram Ad" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-facade" data-id="IRK_hOvho6M">
+                    <img src="https://i.ytimg.com/vi/IRK_hOvho6M/maxresdefault.jpg" alt="Jawzrsize — Instagram Ad" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
                 </div>
                 <div class="video-card-info">
                     <span class="video-card-tag">Paid Social</span>
@@ -376,8 +373,64 @@
             </div>
 
             <div class="video-card">
-                <div class="video-card-embed">
-                    <iframe src="https://www.youtube.com/embed/u9X6LxMKKo0?rel=0" title="Marketing Agency Promo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-facade" data-id="_QU0gRzgocc">
+                    <img src="https://i.ytimg.com/vi/_QU0gRzgocc/maxresdefault.jpg" alt="Protein Resolution" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Health &amp; Wellness</span>
+                    <h3>Protein Resolution</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-facade" data-id="4KOIy5o2XgY">
+                    <img src="https://i.ytimg.com/vi/4KOIy5o2XgY/maxresdefault.jpg" alt="Organization Series" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Educational</span>
+                    <h3>Organization Series</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-facade" data-id="33Ezv2cF9fk">
+                    <img src="https://i.ytimg.com/vi/33Ezv2cF9fk/maxresdefault.jpg" alt="Motion Graphics Reel" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Motion Design</span>
+                    <h3>Motion Graphics Reel</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-facade" data-id="o38wRxd8paE">
+                    <img src="https://i.ytimg.com/vi/o38wRxd8paE/maxresdefault.jpg" alt="Caraway — Marigold Launch" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Product Launch</span>
+                    <h3>Caraway — Marigold Launch</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-facade" data-id="tr2fth2RwZg">
+                    <img src="https://i.ytimg.com/vi/tr2fth2RwZg/maxresdefault.jpg" alt="So Yummy — Social Content" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Social</span>
+                    <h3>So Yummy</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-facade" data-id="u9X6LxMKKo0">
+                    <img src="https://i.ytimg.com/vi/u9X6LxMKKo0/maxresdefault.jpg" alt="Marketing Agency Promo" loading="lazy">
+                    <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></div>
                 </div>
                 <div class="video-card-info">
                     <span class="video-card-tag">Agency</span>
@@ -436,11 +489,30 @@
     </div>
 
     <footer>
+        <div class="footer-links">
+            <a href="mailto:sophiacave.me@gmail.com">Email</a>
+            <a href="https://www.youtube.com/@sophiecave">YouTube</a>
+        </div>
         <p>&copy; 2026 Sophie Cave</p>
     </footer>
 
     <script>
     (function() {
+        // Facade pattern: click thumbnail → load iframe
+        document.querySelectorAll('.video-facade').forEach(function(facade) {
+            facade.addEventListener('click', function() {
+                if (facade.classList.contains('playing')) return;
+                var id = facade.dataset.id;
+                var iframe = document.createElement('iframe');
+                iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                facade.appendChild(iframe);
+                facade.classList.add('playing');
+            });
+        });
+
+        // Lightbox for static ads
         var lb = document.getElementById('lightbox');
         var lbImg = lb.querySelector('img');
         var counter = lb.querySelector('.lightbox-counter');
