@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophie Cave — Video Editor & Motion Designer</title>
+    <meta name="description" content="Senior video editor and motion designer with 10+ years in performance marketing, brand animation, and social content. Clients include HelloFresh, Babbel, Disney, and 50+ brands.">
+    <link rel="canonical" href="https://sophiecave.com">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0e0e11;
+            --surface: #18181c;
+            --border: #2a2a30;
+            --text: #e8e8ed;
+            --muted: #8e8e9a;
+            --accent: #a78bfa;
+            --accent-bg: rgba(167, 139, 250, 0.12);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; }
+
+        /* Hero */
+        .hero {
+            padding: 5rem 0 2.5rem;
+            text-align: center;
+        }
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-bg);
+            border-radius: 4px;
+            padding: 0.2rem 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+        .hero p {
+            color: var(--muted);
+            font-size: 1.1rem;
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        /* Video Grid */
+        .section-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .section-title h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        @media (max-width: 700px) {
+            .video-grid { grid-template-columns: 1fr; }
+        }
+
+        .video-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .video-card:hover {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            transform: translateY(-2px);
+        }
+        .video-card-embed {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+        .video-card-embed iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+        .video-card-info { padding: 0.9rem 1.1rem; }
+        .video-card-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: var(--accent-bg);
+            color: var(--accent);
+            border-radius: 4px;
+            padding: 0.15rem 0.45rem;
+            margin-bottom: 0.25rem;
+        }
+        .video-card h3 { font-size: 0.95rem; font-weight: 700; margin: 0.2rem 0 0; }
+
+        /* Static Ads Carousel */
+        .carousel-header {
+            text-align: center;
+            margin-bottom: 1.25rem;
+        }
+        .carousel-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        .ads-carousel {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 1rem;
+            margin-bottom: 3rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--muted) var(--border);
+        }
+        .ads-carousel::-webkit-scrollbar { height: 6px; }
+        .ads-carousel::-webkit-scrollbar-track { background: var(--border); border-radius: 3px; }
+        .ads-carousel::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 3px; }
+
+        .static-ad {
+            flex: 0 0 260px;
+            scroll-snap-align: start;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .static-ad:hover {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            transform: translateY(-2px);
+        }
+        .static-ad img {
+            width: 100%;
+            height: auto;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        /* Skills */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+        .skill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.9rem 1.25rem;
+            text-align: center;
+            flex: 1 1 180px;
+            max-width: 220px;
+        }
+        .skill strong { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+        .skill span { font-size: 0.8rem; color: var(--muted); }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .cta p {
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #0e0e11;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: opacity 0.15s;
+        }
+        .btn:hover { opacity: 0.85; text-decoration: none; }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.92);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 88vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 1rem; right: 1.25rem;
+            background: none; border: none;
+            color: #fff; font-size: 2rem;
+            cursor: pointer; opacity: 0.7;
+            transition: opacity 0.15s;
+        }
+        .lightbox-close:hover { opacity: 1; }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 1.5rem;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+        .lightbox-nav:hover { background: rgba(255,255,255,0.2); }
+        .lightbox-prev { left: 1rem; }
+        .lightbox-next { right: 1rem; }
+        .lightbox-counter {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="hero">
+            <span class="hero-tag">Portfolio</span>
+            <h1>Sophie Cave</h1>
+            <p>Senior video editor &amp; motion designer with 10+ years in performance marketing, brand animation, and social content.</p>
+        </div>
+
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-card-embed">
+                    <iframe src="https://www.youtube.com/embed/H3h9XyhW8pc?rel=0" title="The Pets Table — HelloFresh" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Paid Social</span>
+                    <h3>The Pets Table — HelloFresh</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-card-embed">
+                    <iframe src="https://www.youtube.com/embed/YXnCV80mLZ0?rel=0" title="BelGioioso — Do It Different" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Brand Content</span>
+                    <h3>BelGioioso — Do It Different</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-card-embed">
+                    <iframe src="https://www.youtube.com/embed/0N4T2mQ1JEw?rel=0" title="Propeller — Brand Launch" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Brand</span>
+                    <h3>Propeller — Brand Launch</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-card-embed">
+                    <iframe src="https://www.youtube.com/embed/tr2fth2RwZg?rel=0" title="So Yummy — Social Content" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Social</span>
+                    <h3>So Yummy</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-card-embed">
+                    <iframe src="https://www.youtube.com/embed/_QU0gRzgocc?rel=0" title="Protein Resolution" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Health &amp; Wellness</span>
+                    <h3>Protein Resolution</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-card-embed">
+                    <iframe src="https://www.youtube.com/embed/4KOIy5o2XgY?rel=0" title="Organization Series" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Educational</span>
+                    <h3>Organization Series</h3>
+                </div>
+            </div>
+
+            <div class="video-card">
+                <div class="video-card-embed">
+                    <iframe src="https://www.youtube.com/embed/33Ezv2cF9fk?rel=0" title="Motion Graphics Reel" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-card-tag">Motion Design</span>
+                    <h3>Motion Graphics Reel</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-header">
+            <span class="video-card-tag">Static Ads</span>
+            <h2>Performance Marketing Creative</h2>
+        </div>
+        <div class="ads-carousel">
+            <div class="static-ad"><img src="images/thesis-past-future.png" alt="Thesis — Past vs Future Self" loading="lazy"></div>
+            <div class="static-ad"><img src="images/babbel-how-it-works.png" alt="Babbel — How It Works" loading="lazy"></div>
+            <div class="static-ad"><img src="images/babbel-youll-hate.png" alt="Babbel — Reverse Psychology Ad" loading="lazy"></div>
+            <div class="static-ad"><img src="images/babbel-french-boyfriend.png" alt="Babbel — French Boyfriend" loading="lazy"></div>
+            <div class="static-ad"><img src="images/babbel-how-it-works-travel.png" alt="Babbel — How It Works Travel" loading="lazy"></div>
+            <div class="static-ad"><img src="images/babbel-ugc-testimonial.png" alt="Babbel — UGC Testimonial" loading="lazy"></div>
+            <div class="static-ad"><img src="images/factor-50-off.png" alt="Factor — 50% Off Promo" loading="lazy"></div>
+            <div class="static-ad"><img src="images/thesis-clarity.png" alt="Thesis — Clarity Nootropics" loading="lazy"></div>
+        </div>
+
+        <div class="skills">
+            <div class="skill">
+                <strong>Performance Marketing</strong>
+                <span>TikTok, Meta, Snapchat, YouTube</span>
+            </div>
+            <div class="skill">
+                <strong>Motion Graphics</strong>
+                <span>Brand animation &amp; MOGRT systems</span>
+            </div>
+            <div class="skill">
+                <strong>Social Content</strong>
+                <span>Reels, Stories, OOH formats</span>
+            </div>
+            <div class="skill">
+                <strong>Course &amp; Explainer</strong>
+                <span>Educational &amp; webinar production</span>
+            </div>
+        </div>
+
+        <div class="cta">
+            <p>10+ years &middot; After Effects &middot; Premiere Pro &middot; 48 Upwork projects &middot; 100% JSS</p>
+            <a href="mailto:sophiacave.me@gmail.com?subject=Portfolio%20Inquiry" class="btn">Get in touch</a>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
+        <button class="lightbox-close" aria-label="Close">&times;</button>
+        <button class="lightbox-nav lightbox-prev" aria-label="Previous">&#8249;</button>
+        <img src="" alt="">
+        <button class="lightbox-nav lightbox-next" aria-label="Next">&#8250;</button>
+        <div class="lightbox-counter"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sophie Cave</p>
+    </footer>
+
+    <script>
+    (function() {
+        var lb = document.getElementById('lightbox');
+        var lbImg = lb.querySelector('img');
+        var counter = lb.querySelector('.lightbox-counter');
+        var imgs = Array.from(document.querySelectorAll('.ads-carousel .static-ad img'));
+        var idx = 0;
+
+        function show(i) {
+            idx = (i + imgs.length) % imgs.length;
+            lbImg.src = imgs[idx].src;
+            lbImg.alt = imgs[idx].alt;
+            counter.textContent = (idx + 1) + ' / ' + imgs.length;
+        }
+
+        imgs.forEach(function(img, i) {
+            img.addEventListener('click', function() {
+                show(i);
+                lb.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        function close() {
+            lb.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        lb.querySelector('.lightbox-close').addEventListener('click', close);
+        lb.querySelector('.lightbox-prev').addEventListener('click', function(e) { e.stopPropagation(); show(idx - 1); });
+        lb.querySelector('.lightbox-next').addEventListener('click', function(e) { e.stopPropagation(); show(idx + 1); });
+        lb.addEventListener('click', function(e) { if (e.target === lb) close(); });
+
+        document.addEventListener('keydown', function(e) {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') close();
+            if (e.key === 'ArrowLeft') show(idx - 1);
+            if (e.key === 'ArrowRight') show(idx + 1);
+        });
+    })();
+    </script>
+</body>
+</html>
